@@ -1,7 +1,7 @@
 namespace search_facets;
 
 import std;
-import .internal.core;
+import .internal.search_facets_core;
 
 struct FacetSummary {
     ok:             bool = false,
@@ -22,7 +22,7 @@ fn count_facets(buckets: const i64[:], count: i64) -> FacetSummary {
     }
     var counts: i64[8] = [0; 8];
     for i in 0..count {
-        if !core::valid_bucket(buckets[i]) {
+        if !search_facets_core::valid_bucket(buckets[i]) {
             return FacetSummary { ok: false, rc: 1, active_buckets: 0, top_bucket: -1, top_count: 0 };
         }
         counts[buckets[i]] += 1;

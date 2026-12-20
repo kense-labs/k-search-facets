@@ -1,4 +1,4 @@
-namespace core;
+namespace search_facets_core;
 
 import std;
 
