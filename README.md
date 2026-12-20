@@ -1,6 +1,6 @@
 # k-search-facets
 
-K0713 · 分面计数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0713 · 分面计数 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 分面(Facet)聚合计数器，按文档所属类别编号(0..7)统计各分面文档数、活跃分面数与最大分面桶。
 
@@ -11,7 +11,7 @@ K0713 · 分面计数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import search_facets;`：
 
 ```sh
-k add kense-labs/k-search-facets --version "^0.1.0"
+k add kense-labs/k-search-facets --version "^0.1.1"
 k lock
 k audit
 ```
