@@ -10,5 +10,8 @@ fn main() {
     let bad = search_facets::count_facets(bad_bs[..], 1);
     assert(!bad.ok && bad.rc == 1);
     assert(search_facets::facets_diagnostic(bad.rc) == "invalid document count or facet bucket id");
+    // edge coverage
+    let inv = search_facets::count_facets(bs[..], -1);
+    assert(!inv.ok && inv.rc == 1);
     print("E2E OK");
 }
