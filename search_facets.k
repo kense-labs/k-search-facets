@@ -11,12 +11,12 @@ struct FacetSummary {
     top_count:      i64  = 0,
 }
 
-fn facets_diagnostic(rc: i64) -> const u8[:] {
+inline fn facets_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid document count or facet bucket id";
 }
 
-fn count_facets(buckets: const i64[:], count: i64) -> FacetSummary {
+inline fn count_facets(buckets: const i64[:], count: i64) -> FacetSummary {
     if count < 0 || count > buckets.len {
         return FacetSummary { ok: false, rc: 1, active_buckets: 0, top_bucket: -1, top_count: 0 };
     }
@@ -25,7 +25,7 @@ fn count_facets(buckets: const i64[:], count: i64) -> FacetSummary {
         if !search_facets_core::valid_bucket(buckets[i]) {
             return FacetSummary { ok: false, rc: 1, active_buckets: 0, top_bucket: -1, top_count: 0 };
         }
-        counts[buckets[i]] += 1;
+        counts[(buckets[i]) & 7] += 1;
     }
     var active:  i64 = 0;
     var top_b:   i64 = -1;
